@@ -26,7 +26,7 @@ require("plugins.diffview")
 require("plugins.neogit")
 
 require("autocmds")
-require("folding").setup()
+require("folding")
 require("commands")
 require("keymaps")
 require("statusline")

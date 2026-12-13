@@ -24,20 +24,13 @@ require("render-markdown").setup({
 			"󰇏 ",
 		},
 
-		width = "block",
+		width = "full",
 		left_pad = 0,
 		right_pad = { 1, 1, 2, 3, 4, 5 },
 
 		border = false,
 
-		backgrounds = {
-			"RenderMarkdownH1Bg",
-			"RenderMarkdownH2Bg",
-			"RenderMarkdownH3Bg",
-			"RenderMarkdownH4Bg",
-			"RenderMarkdownH5Bg",
-			"RenderMarkdownH6Bg",
-		},
+		backgrounds = {},
 
 		foregrounds = {
 			"RenderMarkdownH1",
