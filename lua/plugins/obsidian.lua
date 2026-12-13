@@ -9,7 +9,7 @@ require("obsidian").setup({
 	workspaces = {
 		{
 			name = "personal",
-			path = "~/Documents/Obsidian/Vaults",
+			path = "~/Documents/Obsidian Vaults",
 		},
 	},
 

@@ -7,7 +7,6 @@ map({ "i", "x", "s" }, "<C-s>", "<cmd>w<CR><Esc>", { desc = "Save file" })
 -- Mode switching
 map("n", ";", ":", { desc = "Enter command mode" })
 map("i", "jk", "<Esc>", { desc = "Exit insert mode" })
-map("t", "jk", [[<C-\><C-n>]], { desc = "Exit terminal mode" })
 
 -- Navigation
 map({ "n", "v" }, "H", "^", { desc = "Jump to beginning of line" })
@@ -30,8 +29,7 @@ map("v", "K", ":m '<-2<CR>gv=gv", { desc = "Move line up" })
 map("n", "<leader>/", "gcc", { remap = true, desc = "Toggle line comment" })
 map("v", "<leader>/", "gc", { remap = true, desc = "Toggle selection comment" })
 
--- Terminal and windows
-map("n", "<leader>tt", "<cmd>vsplit | terminal<CR>", { desc = "Open terminal in vertical split" })
+-- Windows
 map("n", "<leader>sh", "<cmd>sp<CR>", { desc = "Split: horizontal" })
 map("n", "<leader>sv", "<cmd>vsp<CR>", { desc = "Split: vertical" })
 map("n", "<leader>se", "<cmd>wincmd =<CR>", { desc = "Split: equalize size" })

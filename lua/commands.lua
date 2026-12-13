@@ -21,23 +21,9 @@ end, {
 })
 
 -- Clean unused plugins
-command("PackClean", function()
-	local inactive = vim
-		.iter(vim.pack.get())
-		:filter(function(plugin)
-			return not plugin.active
-		end)
-		:map(function(plugin)
-			return plugin.spec.name
-		end)
-		:totable()
-
-	if #inactive == 0 then
-		return
-	end
-
-	vim.pack.del(inactive)
-end, { desc = "Remove inactive plugins" })
+command("PackClean", "packdel ++all", {
+	desc = "Remove inactive plugins",
+})
 
 -- Replace visual selection throughout the current file.
 command("ReplaceSelection", function()

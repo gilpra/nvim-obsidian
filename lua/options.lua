@@ -1,4 +1,4 @@
-local o = vim.opt
+local o = vim.o
 
 -- UI
 o.conceallevel = 2
@@ -23,7 +23,7 @@ o.shiftwidth = 4
 o.tabstop = 4
 o.softtabstop = 4
 o.smartindent = true
-o.wrap = false
+o.wrap = true
 
 -- Search
 o.ignorecase = true
