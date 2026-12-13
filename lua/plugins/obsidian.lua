@@ -4,6 +4,12 @@ require("obsidian").setup({
 	notes_subdir = "00 Inbox",
 	new_notes_location = "notes_subdir",
 
+	file = {
+		ignore_filters = {
+			"99 Metas/**",
+		},
+	},
+
 	frontmatter = { enabled = false },
 
 	workspaces = {
@@ -27,6 +33,12 @@ require("obsidian").setup({
 
 	cache = {
 		enabled = true,
+	},
+
+	completion = {
+		min_chars = 2, -- jumlah karakter sebelum kandidat muncul (default 2)
+		match_case = false, -- default true (case-sensitive); false lebih nyaman
+		create_new = false, -- true = muncul saran "buat note baru" saat tidak ada yang cocok
 	},
 
 	link = {
