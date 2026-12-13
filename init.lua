@@ -22,6 +22,7 @@ require("plugins.oil")
 require("plugins.treesitter")
 require("plugins.render-markdown")
 require("plugins.obsidian")
+require("plugins.completion")
 require("plugins.diffview")
 require("plugins.neogit")
 
