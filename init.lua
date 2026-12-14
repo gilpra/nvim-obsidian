@@ -22,6 +22,7 @@ require("plugins.render-markdown")
 require("plugins.obsidian")
 require("plugins.completion")
 
+require("auto-sync")
 require("autocmds")
 require("folding")
 require("commands")
