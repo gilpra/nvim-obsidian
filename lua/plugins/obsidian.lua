@@ -4,18 +4,12 @@ require("obsidian").setup({
 	notes_subdir = "00 Inbox",
 	new_notes_location = "notes_subdir",
 
-	file = {
-		ignore_filters = {
-			"99 Metas/**",
-		},
-	},
-
 	frontmatter = { enabled = false },
 
 	workspaces = {
 		{
 			name = "personal",
-			path = "~/Documents/Obsidian Vaults",
+			path = "~/Documents/obsidian-vaults",
 		},
 	},
 
@@ -36,9 +30,9 @@ require("obsidian").setup({
 	},
 
 	completion = {
-		min_chars = 2, -- jumlah karakter sebelum kandidat muncul (default 2)
-		match_case = false, -- default true (case-sensitive); false lebih nyaman
-		create_new = false, -- true = muncul saran "buat note baru" saat tidak ada yang cocok
+		min_chars = 2,
+		match_case = false,
+		create_new = false,
 	},
 
 	link = {
@@ -87,20 +81,17 @@ map("n", "<leader>oo", function()
 	require("oil").open()
 end, { desc = "Obsidian: Open Vault directory" })
 
-map("n", "<leader>of", function()
+local function toggle_reading_mode()
 	local buf = vim.api.nvim_get_current_buf()
-	local state = require("render-markdown.state")
-	local config = state.get(buf)
+	local config = require("render-markdown.state").get(buf)
+	local reading_mode = config.anti_conceal.enabled
 
-	local enabled = not config.anti_conceal.enabled
+	config.anti_conceal.enabled = not reading_mode
+	config.win_options.concealcursor.rendered = reading_mode and "nvic" or ""
 
-	config.anti_conceal.enabled = enabled
-	config.win_options.concealcursor.rendered = enabled and "" or "nvic"
+	require("render-markdown").render({ buf = buf, force = true })
 
-	require("render-markdown").render({
-		buf = buf,
-		force = true,
-	})
+	vim.notify("Reading mode: " .. tostring(reading_mode))
+end
 
-	vim.notify("Reading mode: " .. (enabled and "false" or "true"))
-end, { desc = "Obsidian: Toggle Reading Mode" })
+map("n", "<leader>of", toggle_reading_mode, { desc = "Obsidian: Toggle Reading Mode" })

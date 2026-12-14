@@ -17,14 +17,3 @@ autocmd("FileType", {
 		vim.keymap.set("n", "q", "<cmd>close<cr>", { buffer = args.buf, silent = true })
 	end,
 })
-
--- Reload buffers after checking out another branch in Neogit.
-autocmd("User", {
-	group = augroup,
-	pattern = "NeogitBranchCheckout",
-	callback = function()
-		vim.schedule(function()
-			vim.cmd("checktime")
-		end)
-	end,
-})
