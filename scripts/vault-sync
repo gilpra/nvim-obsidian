@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# One commit per day
+# Changes made on the same day are amended into that day's
+cd "$HOME/Documents/obsidian-vaults" || exit 1
+
+today=$(date +%F)
+message="auto: $today"
+
+git add -A
+if ! git diff --cached --quiet; then
+    count=$(git diff --cached --name-only | wc -l)
+
+    if [ "$(git log -1 --format=%s 2>/dev/null)" = "$message" ]; then
+        git commit -q --amend -m "$message" # If there is already a commit today -> overwrite
+    else
+        git commit -q -m "$message" # New day or first commit
+    fi
+
+    echo "committed:$count"
+fi
+
+git push -q --force-with-lease

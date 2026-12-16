@@ -1,15 +1,23 @@
-local vault = vim.fn.expand("~/Documents/obsidian-vaults")
+local SCRIPT = vim.fn.stdpath("config") .. "/scripts/vault-sync"
 
-local function sync()
-	if vim.fn.executable("vault-sync") == 0 then
-		return
-	end
+local function handle_result(res)
+	vim.schedule(function()
+		local out = vim.trim(res.stdout or "")
+		local err = vim.trim(res.stderr or "")
 
-	vim.system({ "vault-sync" }, { text = true }, function(res)
 		if res.code ~= 0 then
-			vim.schedule(function()
-				vim.notify("vault-sync gagal:\n" .. (res.stderr or ""), vim.log.levels.WARN)
-			end)
+			local reason = err ~= "" and err or "no error message"
+			vim.notify(("Vault sync failed (exit %d):\n%s"):format(res.code, reason), vim.log.levels.WARN)
+			return
+		end
+
+		local count = out:match("^committed:(%d+)")
+		if count then
+			local n = tonumber(count)
+			vim.notify(
+				("Vault synced: %d %s committed and pushed"):format(n, n == 1 and "file" or "files"),
+				vim.log.levels.INFO
+			)
 		end
 	end)
 end
@@ -17,8 +25,10 @@ end
 vim.api.nvim_create_autocmd("VimEnter", {
 	group = vim.api.nvim_create_augroup("VaultSync", { clear = true }),
 	callback = function()
-		if vim.startswith(vim.fn.getcwd(), vault) then
-			sync()
+		if vim.fn.executable(SCRIPT) == 0 then
+			vim.notify("Vault sync script not found or not executable:\n" .. SCRIPT, vim.log.levels.WARN)
+			return
 		end
+		vim.system({ SCRIPT }, { text = true }, handle_result)
 	end,
 })

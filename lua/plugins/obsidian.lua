@@ -56,7 +56,7 @@ require("obsidian").setup({
 		enabled = true,
 		folder = "03 Journals",
 		date_format = "YYYY-MM-DD",
-		template = "Journal.md",
+		template = "journal.md",
 		default_tags = { "journal" },
 		workdays_only = false,
 		start_of_week = 1,
