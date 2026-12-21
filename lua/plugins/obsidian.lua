@@ -67,20 +67,7 @@ require("obsidian").setup({
 	},
 })
 
--- Keymaps
-local map = vim.keymap.set
-
-map("n", "<leader>on", "<cmd>Obsidian new_from_template<CR>", { desc = "Obsidian: New note" })
-map("n", "<leader>os", "<cmd>Obsidian quick_switch<CR>", { desc = "Obsidian: Quick switch" })
-map("n", "<leader>od", "<cmd>Obsidian today<CR>", { desc = "Obsidian: Today's note" })
-map("n", "<leader>ot", "<cmd>Obsidian template<CR>", { desc = "Obsidian: Insert template" })
-
-map("n", "<leader>oo", function()
-	local dir = vim.fn.expand("~/Documents/Obsidian/Vaults")
-	vim.cmd("cd " .. vim.fn.fnameescape(dir))
-	require("oil").open()
-end, { desc = "Obsidian: Open Vault directory" })
-
+-- Reading mode
 local function toggle_reading_mode()
 	local buf = vim.api.nvim_get_current_buf()
 	local config = require("render-markdown.state").get(buf)
@@ -94,4 +81,11 @@ local function toggle_reading_mode()
 	vim.notify("Reading mode: " .. tostring(reading_mode))
 end
 
+-- Keymaps
+local map = vim.keymap.set
+
+map("n", "<leader>on", "<cmd>Obsidian new_from_template<CR>", { desc = "Obsidian: New note" })
+map("n", "<leader>os", "<cmd>Obsidian quick_switch<CR>", { desc = "Obsidian: Quick switch" })
+map("n", "<leader>od", "<cmd>Obsidian dailies<CR>", { desc = "Obsidian: Dailies" })
+map("n", "<leader>ot", "<cmd>Obsidian template<CR>", { desc = "Obsidian: Insert template" })
 map("n", "<leader>of", toggle_reading_mode, { desc = "Obsidian: Toggle Reading Mode" })
