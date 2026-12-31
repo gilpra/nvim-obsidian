@@ -9,7 +9,7 @@ require("obsidian").setup({
 	workspaces = {
 		{
 			name = "personal",
-			path = "~/Documents/obsidian-vaults",
+			path = "~/Documents/Obsidian/personal-vaults",
 		},
 	},
 
@@ -85,7 +85,6 @@ end
 local map = vim.keymap.set
 
 map("n", "<leader>on", "<cmd>Obsidian new_from_template<CR>", { desc = "Obsidian: New note" })
-map("n", "<leader>os", "<cmd>Obsidian quick_switch<CR>", { desc = "Obsidian: Quick switch" })
+map("n", "<leader>ff", "<cmd>Obsidian quick_switch<CR>", { desc = "Obsidian: Quick switch" })
 map("n", "<leader>od", "<cmd>Obsidian dailies<CR>", { desc = "Obsidian: Dailies" })
-map("n", "<leader>ot", "<cmd>Obsidian template<CR>", { desc = "Obsidian: Insert template" })
 map("n", "<leader>of", toggle_reading_mode, { desc = "Obsidian: Toggle Reading Mode" })

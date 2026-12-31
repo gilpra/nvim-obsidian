@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # One commit per day
 # Changes made on the same day are amended into that day's
-cd "$HOME/Documents/obsidian-vaults" || exit 1
+cd "$HOME/Documents/Obsidian/personal-vaults" || exit 1
 
 today=$(date +%F)
 message="auto: $today"
